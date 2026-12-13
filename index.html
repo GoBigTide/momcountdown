@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Countdown to Massive Eruption</title>
+  <title>Countdown to the Mountains</title>
   <style>
     :root {
-      --bg: #0a0a0c;
-      --glow: #ff6b35;
-      --text: #e8e4df;
-      --muted: #8a857c;
+      --bg: #0b1a2b;
+      --glow: #7dd3fc;
+      --text: #f0f9ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --snow: #e0f2fe;
     }
 
     * {
@@ -20,7 +22,7 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(ellipse at 50% 70%, #1a1210 0%, var(--bg) 70%);
+      background: radial-gradient(ellipse at 50% 20%, #1e3a5f 0%, var(--bg) 65%);
       color: var(--text);
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       display: flex;
@@ -41,19 +43,19 @@
 
     .particle {
       position: absolute;
-      width: 3px;
-      height: 3px;
-      background: var(--glow);
+      width: 4px;
+      height: 4px;
+      background: var(--snow);
       border-radius: 50%;
-      opacity: 0.3;
-      animation: float linear infinite;
+      opacity: 0.55;
+      animation: snow linear infinite;
     }
 
-    @keyframes float {
-      0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
-      10%  { opacity: 0.45; }
-      90%  { opacity: 0.2; }
-      100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+    @keyframes snow {
+      0%   { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
+      10%  { opacity: 0.7; }
+      90%  { opacity: 0.35; }
+      100% { transform: translateY(105vh) translateX(40px) rotate(360deg); opacity: 0; }
     }
 
     .container {
@@ -79,44 +81,45 @@
     .status-line {
       font-size: clamp(0.82rem, 3.2vw, 0.95rem);
       letter-spacing: 0.06em;
-      color: #c9b8a8;
+      color: #bae6fd;
       margin-bottom: 0.35rem;
       min-height: 1.4em;
       transition: color 0.5s ease, opacity 0.4s ease;
     }
 
-    .status-line.critical {
-      color: #ff9a6b;
-    }
-
-    .status-line.imminent {
-      color: #ff6b35;
+    .status-line.exciting {
+      color: #7dd3fc;
       font-weight: 500;
     }
 
-    .warning-line {
+    .status-line.almost {
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .fun-line {
       display: none;
       font-size: clamp(0.78rem, 3vw, 0.9rem);
-      letter-spacing: 0.18em;
+      letter-spacing: 0.12em;
       font-weight: 700;
-      color: #ff3b3b;
+      color: #fbbf24;
       text-transform: uppercase;
       margin-bottom: 1.4rem;
       min-height: 1.3em;
-      animation: warningPulse 0.45s ease-in-out infinite;
+      animation: bouncePulse 0.5s ease-in-out infinite;
     }
 
-    .warning-line.show {
+    .fun-line.show {
       display: block;
     }
 
-    @keyframes warningPulse {
+    @keyframes bouncePulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50%      { opacity: 0.55; transform: scale(1.04); }
+      50%      { opacity: 0.7; transform: scale(1.06); }
     }
 
-    /* volcano area */
-    .volcano-wrap {
+    /* mountain area */
+    .mountain-wrap {
       position: relative;
       width: 100%;
       max-width: 400px;
@@ -125,14 +128,14 @@
       cursor: pointer;
     }
 
-    .volcano-svg {
+    .mountain-svg {
       width: 100%;
       height: 100%;
-      filter: drop-shadow(0 0 70px rgba(255, 95, 35, 0.55));
+      filter: drop-shadow(0 0 40px rgba(125, 211, 252, 0.35));
       transition: filter 0.35s ease;
     }
 
-    /* ===== PRESSURE GAUGE (tachometer style) ===== */
+    /* progress gauge */
     .gauge-wrap {
       position: absolute;
       right: -18px;
@@ -153,16 +156,15 @@
       transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .gauge-needle.shaking {
-      animation: needleShake 0.09s infinite;
+    .gauge-needle.wiggle {
+      animation: needleWiggle 0.12s infinite;
     }
 
-    @keyframes needleShake {
+    @keyframes needleWiggle {
       0%, 100% { transform: rotate(var(--needle-angle)) translate(0, 0); }
-      20%      { transform: rotate(calc(var(--needle-angle) + 3.2deg)) translate(0.6px, -0.5px); }
-      40%      { transform: rotate(calc(var(--needle-angle) - 3.8deg)) translate(-0.5px, 0.6px); }
-      60%      { transform: rotate(calc(var(--needle-angle) + 2.6deg)) translate(0.4px, 0.3px); }
-      80%      { transform: rotate(calc(var(--needle-angle) - 2.1deg)) translate(-0.3px, -0.4px); }
+      25%      { transform: rotate(calc(var(--needle-angle) + 2.5deg)) translate(0.4px, -0.3px); }
+      50%      { transform: rotate(calc(var(--needle-angle) - 2.8deg)) translate(-0.3px, 0.4px); }
+      75%      { transform: rotate(calc(var(--needle-angle) + 1.8deg)) translate(0.2px, 0.2px); }
     }
 
     /* countdown */
@@ -199,63 +201,55 @@
     /* final state */
     .final-message {
       display: none;
-      font-size: 1.55rem;
-      letter-spacing: 0.12em;
+      font-size: 1.45rem;
+      letter-spacing: 0.1em;
       font-weight: 600;
-      color: #ff9a6b;
+      color: #fbbf24;
       margin-top: 0.5rem;
       text-transform: uppercase;
       animation: finalPulse 1.4s ease-in-out infinite;
     }
 
     @keyframes finalPulse {
-      0%, 100% { opacity: 1; text-shadow: 0 0 12px rgba(255, 107, 53, 0.6); }
-      50%      { opacity: 0.75; text-shadow: 0 0 28px rgba(255, 107, 53, 0.9); }
+      0%, 100% { opacity: 1; text-shadow: 0 0 12px rgba(251, 191, 36, 0.6); }
+      50%      { opacity: 0.8; text-shadow: 0 0 28px rgba(251, 191, 36, 0.9); }
     }
 
-    /* page tremor */
-    .tremor-light {
-      animation: tremorLight 0.28s infinite;
+    /* gentle bounce on click */
+    .bounce-light {
+      animation: bounceLight 0.4s ease;
     }
-    .tremor-medium {
-      animation: tremorMedium 0.18s infinite;
+    .bounce-medium {
+      animation: bounceMedium 0.35s ease;
     }
-    .tremor-heavy {
-      animation: tremorHeavy 0.11s infinite;
-    }
-    .tremor-extreme {
-      animation: tremorExtreme 0.08s infinite;
+    .bounce-big {
+      animation: bounceBig 0.3s ease;
     }
 
-    @keyframes tremorLight {
-      0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-0.5px, 0.4px); }
-      50% { transform: translate(0.6px, -0.3px); }
-      75% { transform: translate(-0.3px, 0.5px); }
+    @keyframes bounceLight {
+      0%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+      70% { transform: translateY(-2px); }
     }
-    @keyframes tremorMedium {
-      0%, 100% { transform: translate(0, 0); }
-      20% { transform: translate(-1.1px, 0.7px); }
-      40% { transform: translate(0.9px, -0.9px); }
-      60% { transform: translate(-0.8px, 0.6px); }
-      80% { transform: translate(0.7px, -0.5px); }
+    @keyframes bounceMedium {
+      0%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-10px); }
+      60% { transform: translateY(-4px); }
     }
-    @keyframes tremorHeavy {
-      0%, 100% { transform: translate(0, 0); }
-      15% { transform: translate(-1.8px, 1.2px); }
-      30% { transform: translate(1.6px, -1.4px); }
-      45% { transform: translate(-1.4px, 1.1px); }
-      60% { transform: translate(1.3px, -0.9px); }
-      75% { transform: translate(-1.1px, 0.8px); }
+    @keyframes bounceBig {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-14px) scale(1.02); }
+      50% { transform: translateY(-6px) scale(1.01); }
+      75% { transform: translateY(-2px); }
     }
-    @keyframes tremorExtreme {
-      0%, 100% { transform: translate(0, 0); }
-      10% { transform: translate(-2.8px, 1.9px); }
-      25% { transform: translate(2.5px, -2.2px); }
-      40% { transform: translate(-2.3px, 1.7px); }
-      55% { transform: translate(2.1px, -1.5px); }
-      70% { transform: translate(-1.8px, 1.4px); }
-      85% { transform: translate(1.6px, -1.2px); }
+
+    /* Fireworks canvas */
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      display: none;
     }
 
     @media (max-width: 480px) {
@@ -273,36 +267,41 @@
 </head>
 <body>
   <div class="particles" id="particles"></div>
+  <canvas id="fireworks"></canvas>
 
   <div class="container" id="main">
-    <h1 id="mainTitle">COUNTDOWN TO ERUPTION</h1>
-    <div class="status-line" id="status">STATUS: Pressure stable</div>
-    <div class="warning-line" id="warning">WARNING! THROBBING DETECTED!</div>
+    <h1 id="mainTitle">COUNTDOWN TO THE MOUNTAINS</h1>
+    <div class="status-line" id="status">STATUS: Trail is clear. Ready for adventure!</div>
+    <div class="fun-line" id="funLine">WHOA! LOOK AT THAT!</div>
 
-    <div class="volcano-wrap" id="volcano">
-      <!-- SVG volcano -->
-      <svg class="volcano-svg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+    <div class="mountain-wrap" id="mountain">
+      <!-- SVG mountains -->
+      <svg class="mountain-svg" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="magmaGrad" cx="50%" cy="80%" r="70%">
-            <stop offset="0%" stop-color="#ff8c42" stop-opacity="1"/>
-            <stop offset="35%" stop-color="#e85d04" stop-opacity="0.95"/>
-            <stop offset="70%" stop-color="#9a3412" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#1c1917" stop-opacity="0.8"/>
-          </radialGradient>
-          <linearGradient id="mtnGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#3f3833"/>
-            <stop offset="45%" stop-color="#2a2420"/>
-            <stop offset="100%" stop-color="#161311"/>
+          <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#0c4a6e"/>
+            <stop offset="60%" stop-color="#1e3a5f"/>
+            <stop offset="100%" stop-color="#0b1a2b"/>
           </linearGradient>
-          <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%">
-            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
-            <feMerge>
-              <feMergeNode in="coloredBlur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-          <filter id="lavaGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="6" result="blur"/>
+          <linearGradient id="mtnBack" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="mtnMid" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#64748b"/>
+            <stop offset="100%" stop-color="#334155"/>
+          </linearGradient>
+          <linearGradient id="mtnFront" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="40%" stop-color="#64748b"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="snowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f0f9ff"/>
+            <stop offset="100%" stop-color="#bae6fd"/>
+          </linearGradient>
+          <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
             <feMerge>
               <feMergeNode in="blur"/>
               <feMergeNode in="SourceGraphic"/>
@@ -310,183 +309,94 @@
           </filter>
         </defs>
 
-        <!-- mountain - taller & slightly skinnier -->
-        <path d="M 48 395 
-                 L 105 230 
-                 L 155 155 
-                 L 180 132 
-                 L 200 125 
-                 L 220 132 
-                 L 245 155 
-                 L 295 230 
-                 L 352 395 
+        <!-- sky -->
+        <rect width="400" height="420" fill="url(#skyGrad)"/>
+
+        <!-- distant mountains -->
+        <path d="M 0 280 L 60 180 L 110 220 L 160 140 L 210 200 L 260 120 L 320 190 L 370 150 L 400 210 L 400 420 L 0 420 Z"
+              fill="url(#mtnBack)" opacity="0.7"/>
+
+        <!-- mid mountains -->
+        <path d="M 0 320 L 50 240 L 100 280 L 150 190 L 200 250 L 250 160 L 300 230 L 350 180 L 400 260 L 400 420 L 0 420 Z"
+              fill="url(#mtnMid)" opacity="0.85"/>
+
+        <!-- front mountain (main peak) -->
+        <path d="M 40 420 
+                 L 90 260 
+                 L 140 300 
+                 L 180 180 
+                 L 200 150 
+                 L 220 180 
+                 L 260 290 
+                 L 310 240 
+                 L 360 420 
                  Z"
-              fill="url(#mtnGrad)" 
-              stroke="#4a433c" 
-              stroke-width="1.6"/>
+              fill="url(#mtnFront)"/>
 
-        <!-- crater rim -->
-        <path d="M 155 155 Q 200 122 245 155" fill="none" stroke="#5a534c" stroke-width="4.5" stroke-linecap="round"/>
-        <ellipse cx="200" cy="158" rx="42" ry="11" fill="rgba(0,0,0,0.5)"/>
+        <!-- snow caps -->
+        <path d="M 180 180 L 200 150 L 220 180 L 210 195 Q 200 185 190 195 Z"
+              fill="url(#snowGrad)" filter="url(#softGlow)"/>
+        <path d="M 250 160 L 260 145 L 275 165 L 268 175 Q 260 168 252 175 Z"
+              fill="url(#snowGrad)" opacity="0.9"/>
+        <path d="M 155 195 L 165 175 L 178 195 Q 165 188 155 195"
+              fill="url(#snowGrad)" opacity="0.75"/>
 
-        <!-- chamber -->
-        <clipPath id="chamberClip">
-          <ellipse cx="200" cy="255" rx="64" ry="105"/>
-        </clipPath>
-        <ellipse cx="200" cy="255" rx="64" ry="105"
-                 fill="rgba(18,14,12,0.6)" stroke="rgba(255,180,120,0.15)" stroke-width="1.5"/>
-
-        <g clip-path="url(#chamberClip)">
-          <!-- Main magma body -->
-          <rect id="magma" x="136" y="360" width="128" height="28"
-                fill="url(#magmaGrad)" filter="url(#softGlow)"
-                style="transition: height 0.9s cubic-bezier(0.22,1,0.36,1), y 0.9s cubic-bezier(0.22,1,0.36,1);"/>
-
-          <!-- Brighter secondary layer for internal glow / liquid depth -->
-          <rect id="magmaHighlight" x="148" y="360" width="104" height="20"
-                fill="url(#magmaGrad)" opacity="0.45" filter="url(#softGlow)"
-                style="transition: height 0.9s cubic-bezier(0.22,1,0.36,1), y 0.9s cubic-bezier(0.22,1,0.36,1);"/>
-
-          <!-- Wavy liquid surface (sits on top of magma) -->
-          <path id="magmaSurface" fill="rgba(255,160,60,0.55)" filter="url(#softGlow)"
-                d="M 136 360 Q 152 354 168 360 Q 184 366 200 360 Q 216 354 232 360 Q 248 366 264 360 L 264 370 L 136 370 Z"
-                style="transition: d 0.9s cubic-bezier(0.22,1,0.36,1);"/>
-
-          <!-- bubbles - livelier -->
-          <circle class="bubble" cx="170" cy="310" r="4" fill="rgba(255,210,130,0.5)">
-            <animate attributeName="cy" values="340;240;340" dur="3.8s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.15;0.7;0.15" dur="3.8s" repeatCount="indefinite"/>
-            <animate attributeName="r" values="2.8;5.2;2.8" dur="3.8s" repeatCount="indefinite"/>
-          </circle>
-          <circle class="bubble" cx="220" cy="300" r="3.5" fill="rgba(255,180,90,0.45)">
-            <animate attributeName="cy" values="330;230;330" dur="3.2s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.65;0.1" dur="3.2s" repeatCount="indefinite"/>
-            <animate attributeName="r" values="2.2;4.8;2.2" dur="3.2s" repeatCount="indefinite"/>
-          </circle>
-          <circle class="bubble" cx="195" cy="320" r="2.8" fill="rgba(255,230,160,0.4)">
-            <animate attributeName="cy" values="350;245;350" dur="4.6s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.6;0.1" dur="4.6s" repeatCount="indefinite"/>
-            <animate attributeName="r" values="2;4;2" dur="4.6s" repeatCount="indefinite"/>
-          </circle>
-          <circle class="bubble" cx="185" cy="290" r="2.2" fill="rgba(255,200,110,0.35)">
-            <animate attributeName="cy" values="320;220;320" dur="2.9s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.15;0.55;0.15" dur="2.9s" repeatCount="indefinite"/>
-          </circle>
-          <circle class="bubble" cx="205" cy="305" r="3" fill="rgba(255,170,80,0.4)">
-            <animate attributeName="cy" values="335;235;335" dur="4.1s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.65;0.1" dur="4.1s" repeatCount="indefinite"/>
-            <animate attributeName="r" values="2.3;4.5;2.3" dur="4.1s" repeatCount="indefinite"/>
-          </circle>
-          <circle class="bubble" cx="160" cy="295" r="2.5" fill="rgba(255,220,140,0.35)">
-            <animate attributeName="cy" values="325;225;325" dur="3.5s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.12;0.55;0.12" dur="3.5s" repeatCount="indefinite"/>
-          </circle>
-          <circle class="bubble" cx="230" cy="315" r="2.3" fill="rgba(255,190,100,0.32)">
-            <animate attributeName="cy" values="345;250;345" dur="5.0s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.5;0.1" dur="5.0s" repeatCount="indefinite"/>
-          </circle>
-          <circle class="bubble" cx="175" cy="280" r="1.8" fill="rgba(255,240,180,0.3)">
-            <animate attributeName="cy" values="310;215;310" dur="2.7s" repeatCount="indefinite"/>
-            <animate attributeName="opacity" values="0.1;0.5;0.1" dur="2.7s" repeatCount="indefinite"/>
-          </circle>
+        <!-- trees (simple triangles) -->
+        <g fill="#166534" opacity="0.85">
+          <path d="M 70 380 L 85 340 L 100 380 Z"/>
+          <path d="M 78 365 L 85 345 L 92 365 Z"/>
+          <path d="M 320 390 L 335 350 L 350 390 Z"/>
+          <path d="M 328 375 L 335 355 L 342 375 Z"/>
+          <path d="M 110 400 L 120 370 L 130 400 Z"/>
+          <path d="M 280 405 L 290 375 L 300 405 Z"/>
+        </g>
+        <!-- tree trunks -->
+        <g fill="#3f2e1e">
+          <rect x="82" y="378" width="6" height="12"/>
+          <rect x="332" y="388" width="6" height="12"/>
+          <rect x="117" y="398" width="5" height="10"/>
+          <rect x="287" y="403" width="5" height="10"/>
         </g>
 
-        <!-- overflow lava - thicker, more viscous looking streams -->
-        <g id="overflowLava" opacity="0" style="transition: opacity 0.5s ease;">
-          <!-- Left heavy stream (outer glow) -->
-          <path d="M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220"
-                fill="none" stroke="#ff4500" stroke-width="16" stroke-linecap="round" opacity="0.35" filter="url(#lavaGlow)">
-            <animate attributeName="d" values="
-              M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220;
-              M 158 152 C 142 130, 120 135, 105 152 C 90 168, 82 192, 80 218;
-              M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220"
-              dur="2.4s" repeatCount="indefinite"/>
-          </path>
-          <!-- Left main stream -->
-          <path d="M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220"
-                fill="none" stroke="#ff6b35" stroke-width="9" stroke-linecap="round" opacity="0.9" filter="url(#lavaGlow)">
-            <animate attributeName="d" values="
-              M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220;
-              M 158 152 C 142 130, 120 135, 105 152 C 90 168, 82 192, 80 218;
-              M 158 152 C 145 135, 125 140, 110 155 C 95 170, 88 195, 85 220"
-              dur="2.4s" repeatCount="indefinite"/>
-          </path>
-          <!-- Left bright core -->
-          <path d="M 158 152 C 147 138, 130 142, 118 155 C 105 168, 98 190, 96 210"
-                fill="none" stroke="#ffaa55" stroke-width="4" stroke-linecap="round" opacity="0.85">
-            <animate attributeName="d" values="
-              M 158 152 C 147 138, 130 142, 118 155 C 105 168, 98 190, 96 210;
-              M 158 152 C 144 133, 126 138, 114 152 C 100 165, 94 188, 92 208;
-              M 158 152 C 147 138, 130 142, 118 155 C 105 168, 98 190, 96 210"
-              dur="2.1s" repeatCount="indefinite"/>
-          </path>
+        <!-- climbing progress path / flag pole area -->
+        <line x1="200" y1="150" x2="200" y2="320" stroke="rgba(255,255,255,0.15)" stroke-width="2" stroke-dasharray="6 4"/>
 
-          <!-- Right heavy stream -->
-          <path d="M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220"
-                fill="none" stroke="#ff4500" stroke-width="15" stroke-linecap="round" opacity="0.35" filter="url(#lavaGlow)">
-            <animate attributeName="d" values="
-              M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220;
-              M 242 152 C 258 130, 280 135, 295 152 C 310 168, 318 192, 320 218;
-              M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220"
-              dur="2.2s" repeatCount="indefinite"/>
-          </path>
-          <!-- Right main stream -->
-          <path d="M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220"
-                fill="none" stroke="#ff8c42" stroke-width="8.5" stroke-linecap="round" opacity="0.9" filter="url(#lavaGlow)">
-            <animate attributeName="d" values="
-              M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220;
-              M 242 152 C 258 130, 280 135, 295 152 C 310 168, 318 192, 320 218;
-              M 242 152 C 255 135, 275 140, 290 155 C 305 170, 312 195, 315 220"
-              dur="2.2s" repeatCount="indefinite"/>
-          </path>
-          <!-- Right bright core -->
-          <path d="M 242 152 C 253 138, 270 142, 282 155 C 295 168, 302 190, 304 210"
-                fill="none" stroke="#ffcc66" stroke-width="3.8" stroke-linecap="round" opacity="0.85">
-            <animate attributeName="d" values="
-              M 242 152 C 253 138, 270 142, 282 155 C 295 168, 302 190, 304 210;
-              M 242 152 C 256 133, 274 138, 286 152 C 300 165, 306 188, 308 208;
-              M 242 152 C 253 138, 270 142, 282 155 C 295 168, 302 190, 304 210"
-              dur="1.9s" repeatCount="indefinite"/>
-          </path>
-
-          <!-- Extra side drips for more chaos -->
-          <path d="M 170 150 C 160 140, 155 155, 148 175"
-                fill="none" stroke="#ff6b35" stroke-width="5" stroke-linecap="round" opacity="0.7" filter="url(#lavaGlow)">
-            <animate attributeName="d" values="
-              M 170 150 C 160 140, 155 155, 148 175;
-              M 170 150 C 158 135, 150 152, 142 172;
-              M 170 150 C 160 140, 155 155, 148 175"
-              dur="1.8s" repeatCount="indefinite"/>
-          </path>
-          <path d="M 230 150 C 240 140, 245 155, 252 175"
-                fill="none" stroke="#ff8c42" stroke-width="5" stroke-linecap="round" opacity="0.7" filter="url(#lavaGlow)">
-            <animate attributeName="d" values="
-              M 230 150 C 240 140, 245 155, 252 175;
-              M 230 150 C 242 135, 250 152, 258 172;
-              M 230 150 C 240 140, 245 155, 252 175"
-              dur="2.0s" repeatCount="indefinite"/>
-          </path>
+        <!-- progress marker (climber / flag) -->
+        <g id="climber" transform="translate(200, 310)">
+          <!-- simple flag -->
+          <line x1="0" y1="0" x2="0" y2="-28" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M 0 -28 L 18 -20 L 0 -12 Z" fill="#f87171"/>
+          <!-- little person dot -->
+          <circle cx="0" cy="4" r="5" fill="#fde68a"/>
+          <circle cx="0" cy="4" r="2.5" fill="#1e293b"/>
         </g>
 
-        <!-- heat shimmer -->
-        <path d="M 172 122 Q 200 95 228 122" fill="none" stroke="rgba(255,150,70,0.25)" stroke-width="2.2">
-          <animate attributeName="d" values="M 172 122 Q 200 95 228 122; M 172 118 Q 200 88 228 118; M 172 122 Q 200 95 228 122" dur="2.6s" repeatCount="indefinite"/>
-        </path>
+        <!-- stars / sparkles -->
+        <g fill="#e0f2fe" opacity="0.7">
+          <circle cx="50" cy="60" r="1.5"/>
+          <circle cx="90" cy="40" r="1"/>
+          <circle cx="140" cy="70" r="1.8"/>
+          <circle cx="280" cy="45" r="1.2"/>
+          <circle cx="340" cy="65" r="1.6"/>
+          <circle cx="370" cy="35" r="1"/>
+          <circle cx="30" cy="100" r="1.3"/>
+          <circle cx="310" cy="90" r="1.1"/>
+        </g>
       </svg>
 
-      <!-- Tachometer-style pressure gauge -->
+      <!-- Progress gauge -->
       <div class="gauge-wrap">
         <svg class="gauge-svg" viewBox="0 0 100 100">
           <!-- outer ring -->
-          <circle cx="50" cy="50" r="44" fill="rgba(10,8,7,0.9)" stroke="rgba(255,255,255,0.14)" stroke-width="1.8"/>
+          <circle cx="50" cy="50" r="44" fill="rgba(10,25,45,0.9)" stroke="rgba(255,255,255,0.18)" stroke-width="1.8"/>
           
-          <!-- Zone arcs -->
+          <!-- Zone arcs (cool to warm fun colors) -->
           <path d="M 18.5 68.5 A 38 38 0 0 1 22 28" fill="none" 
                 stroke="#22c55e" stroke-width="8" stroke-linecap="butt" opacity="0.85"/>
           <path d="M 22 28 A 38 38 0 0 1 68 22" fill="none" 
-                stroke="#eab308" stroke-width="8" stroke-linecap="butt" opacity="0.85"/>
+                stroke="#38bdf8" stroke-width="8" stroke-linecap="butt" opacity="0.85"/>
           <path d="M 68 22 A 38 38 0 0 1 81.5 68.5" fill="none" 
-                stroke="#ef4444" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
+                stroke="#fbbf24" stroke-width="8" stroke-linecap="butt" opacity="0.9"/>
 
           <!-- subtle inner track -->
           <path d="M 21 65 A 34 34 0 1 1 79 65" fill="none" 
@@ -507,13 +417,13 @@
 
           <!-- needle -->
           <g class="gauge-needle" id="needle" style="--needle-angle: -120deg; transform: rotate(-120deg);">
-            <line x1="50" y1="50" x2="50" y2="18" stroke="#ff6b35" stroke-width="2.8" stroke-linecap="round"/>
-            <circle cx="50" cy="50" r="5.5" fill="#ff6b35"/>
-            <circle cx="50" cy="50" r="2.4" fill="#1a1210"/>
+            <line x1="50" y1="50" x2="50" y2="18" stroke="#38bdf8" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="5.5" fill="#38bdf8"/>
+            <circle cx="50" cy="50" r="2.4" fill="#0b1a2b"/>
           </g>
 
           <!-- center label -->
-          <text x="50" y="74" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8" font-family="system-ui" letter-spacing="1">PSI</text>
+          <text x="50" y="74" text-anchor="middle" fill="rgba(255,255,255,0.45)" font-size="7.5" font-family="system-ui" letter-spacing="0.5">FUN</text>
         </svg>
       </div>
     </div>
@@ -537,7 +447,7 @@
       </div>
     </div>
 
-    <div class="final-message" id="finalMsg">YOU'RE HOME! PREPARE FOR AFTERSHOCKS!</div>
+    <div class="final-message" id="finalMsg">YOU'RE HOME! LET THE CELEBRATION BEGIN!</div>
   </div>
 
   <script>
@@ -546,46 +456,44 @@
     const startDate  = new Date(Date.UTC(2026, 11, 2, 8, 0, 0));
     const totalMs    = targetDate - startDate;
 
-    const magma          = document.getElementById('magma');
-    const magmaHighlight = document.getElementById('magmaHighlight');
-    const magmaSurface   = document.getElementById('magmaSurface');
     const statusEl       = document.getElementById('status');
-    const warningEl      = document.getElementById('warning');
+    const funLine        = document.getElementById('funLine');
     const finalMsg       = document.getElementById('finalMsg');
     const main           = document.getElementById('main');
-    const volcano        = document.getElementById('volcano');
+    const mountain       = document.getElementById('mountain');
     const needle         = document.getElementById('needle');
-    const overflowLava   = document.getElementById('overflowLava');
+    const climber        = document.getElementById('climber');
+    const fireworksCanvas = document.getElementById('fireworks');
 
     const daysEl    = document.getElementById('days');
     const hoursEl   = document.getElementById('hours');
     const minutesEl = document.getElementById('minutes');
     const secondsEl = document.getElementById('seconds');
 
-    // 15 volcano-themed statuses
+    // Kid-friendly mountain adventure statuses
     function getStatus(daysLeft, hoursLeft) {
       const totalHours = daysLeft * 24 + hoursLeft;
 
-      if (totalHours <= 0)   return { text: "STATUS: Explosion complete. All tension released. Prepare for aftershocks!", cls: "imminent" };
-      if (totalHours <= 36)  return { text: "STATUS: Eruption imminent. Get inside!", cls: "imminent" };
-      if (daysLeft <= 2)     return { text: "STATUS: Violent pulsing. Ready to break open.", cls: "imminent" };
-      if (daysLeft <= 3)     return { text: "STATUS: About to rupture. Holding by a thread.", cls: "critical" };
-      if (daysLeft <= 4)     return { text: "STATUS: Pressure critical. Walls trembling hard.", cls: "critical" };
-      if (daysLeft <= 5)     return { text: "STATUS: Critical overload. Massive internal tremors.", cls: "critical" };
-      if (daysLeft <= 6)     return { text: "STATUS: Explosion inevitable. Surface rupturing.", cls: "critical" };
-      if (daysLeft <= 7)     return { text: "STATUS: Chamber at breaking point. Walls straining.", cls: "critical" };
-      if (daysLeft <= 8)     return { text: "STATUS: Surface convulsing. Violent internal pulsing.", cls: "critical" };
-      if (daysLeft <= 9)     return { text: "STATUS: Chamber throbbing. Pressure climbing fast.", cls: "critical" };
-      if (daysLeft <= 10)    return { text: "STATUS: Surface starting to convulse. Heat building.", cls: "critical" };
-      if (daysLeft <= 11)    return { text: "STATUS: Deep tremors intensifying. Pressure surging hard.", cls: "" };
-      if (daysLeft <= 12)    return { text: "STATUS: Threshold of tolerance. Walls beginning to yield.", cls: "" };
-      if (daysLeft <= 13)    return { text: "STATUS: Magma rising with force. Tension mounting.", cls: "" };
-      if (daysLeft <= 14)    return { text: "STATUS: Strain increasing. Chamber swelling hard.", cls: "" };
-      if (daysLeft <= 16)    return { text: "STATUS: Pressure rising steadily.", cls: "" };
-      if (daysLeft <= 18)    return { text: "STATUS: Slow buildup. Pressure accumulating.", cls: "" };
-      if (daysLeft <= 20)    return { text: "STATUS: Pressure beginning to climb.", cls: "" };
-      if (daysLeft <= 22)    return { text: "STATUS: Early signs of pressure.", cls: "" };
-      return                       { text: "STATUS: Pressure stable.", cls: "" };
+      if (totalHours <= 0)   return { text: "STATUS: You made it to the top! Welcome home!", cls: "almost" };
+      if (totalHours <= 36)  return { text: "STATUS: Almost there! The peak is in sight!", cls: "almost" };
+      if (daysLeft <= 2)     return { text: "STATUS: Final stretch! Super close now!", cls: "almost" };
+      if (daysLeft <= 3)     return { text: "STATUS: So close! Pack your snacks!", cls: "exciting" };
+      if (daysLeft <= 4)     return { text: "STATUS: Climbing fast! The view is getting better!", cls: "exciting" };
+      if (daysLeft <= 5)     return { text: "STATUS: High up! Keep going, explorers!", cls: "exciting" };
+      if (daysLeft <= 6)     return { text: "STATUS: Trail is getting exciting!", cls: "exciting" };
+      if (daysLeft <= 7)     return { text: "STATUS: Halfway to the summit vibes!", cls: "exciting" };
+      if (daysLeft <= 8)     return { text: "STATUS: Adventure mode: ON!", cls: "exciting" };
+      if (daysLeft <= 9)     return { text: "STATUS: Mountains are calling!", cls: "" };
+      if (daysLeft <= 10)    return { text: "STATUS: Steady climb. Looking good!", cls: "" };
+      if (daysLeft <= 11)    return { text: "STATUS: Trail markers are clear.", cls: "" };
+      if (daysLeft <= 12)    return { text: "STATUS: Beautiful views ahead!", cls: "" };
+      if (daysLeft <= 13)    return { text: "STATUS: Packing the map and snacks.", cls: "" };
+      if (daysLeft <= 14)    return { text: "STATUS: Getting ready for the journey!", cls: "" };
+      if (daysLeft <= 16)    return { text: "STATUS: Path is clear and ready.", cls: "" };
+      if (daysLeft <= 18)    return { text: "STATUS: Checking the trail map.", cls: "" };
+      if (daysLeft <= 20)    return { text: "STATUS: Adventure is loading...", cls: "" };
+      if (daysLeft <= 22)    return { text: "STATUS: Early trail preparations.", cls: "" };
+      return                       { text: "STATUS: Trail is clear. Ready for adventure!", cls: "" };
     }
 
     function setNeedle(progress) {
@@ -594,34 +502,19 @@
       needle.style.transform = `rotate(${angle}deg)`;
     }
 
-    // Keep magma body, highlight layer, and wavy surface in sync
-    function setMagmaLevel(height, y) {
-      magma.setAttribute('height', height);
-      magma.setAttribute('y', y);
-
-      // Highlight sits slightly inset and shorter
-      const hH = Math.max(12, height * 0.72);
-      const hY = y + (height - hH) * 0.35;
-      magmaHighlight.setAttribute('height', hH);
-      magmaHighlight.setAttribute('y', hY);
-
-      // Wavy liquid surface at the top of the magma
-      const top = y;
-      const wave = `
-        M 136 ${top}
-        Q 152 ${top - 7} 168 ${top}
-        Q 184 ${top + 7} 200 ${top}
-        Q 216 ${top - 7} 232 ${top}
-        Q 248 ${top + 7} 264 ${top}
-        L 264 ${top + 14}
-        L 136 ${top + 14}
-        Z`;
-      magmaSurface.setAttribute('d', wave);
+    // Move the little climber/flag up the mountain based on progress
+    function setClimber(progress) {
+      // From y=310 (bottom) to y=155 (near peak)
+      const startY = 310;
+      const endY = 155;
+      const y = startY - progress * (startY - endY);
+      climber.setAttribute('transform', `translate(200, ${y})`);
     }
 
     let currentProgress = 0;
     let isClicking = false;
     let lastDays = 99;
+    let fireworksRunning = false;
 
     function update() {
       const now = new Date();
@@ -632,22 +525,22 @@
         hoursEl.textContent = "00";
         minutesEl.textContent = "00";
         secondsEl.textContent = "00";
-        statusEl.textContent = "STATUS: Explosion complete. All tension released. Prepare for aftershocks!";
-        statusEl.className = "status-line imminent";
-        document.getElementById('mainTitle').textContent = "YOU'RE HOME! PREPARE FOR AFTERSHOCKS!";
-        finalMsg.style.display = "none";
+        statusEl.textContent = "STATUS: You made it to the top! Welcome home!";
+        statusEl.className = "status-line almost";
+        document.getElementById('mainTitle').textContent = "YOU'RE HOME!";
+        finalMsg.style.display = "block";
         document.getElementById('countdown').style.display = "none";
-        warningEl.classList.remove('show');
+        funLine.classList.remove('show');
 
-        // Full eruption visual
-        setMagmaLevel(230, 130);
-        overflowLava.setAttribute('opacity', '1');
+        // Full progress visual
+        setClimber(1);
         setNeedle(1);
-        main.className = "container tremor-extreme";
-        needle.classList.add('shaking');
+        document.querySelector('.mountain-svg').style.filter = 'drop-shadow(0 0 60px rgba(125, 211, 252, 0.7))';
 
-        // Strong permanent glow
-        document.querySelector('.volcano-svg').style.filter = 'drop-shadow(0 0 110px rgba(255, 90, 30, 0.95))';
+        // Start fireworks
+        if (!fireworksRunning) {
+          startFireworks();
+        }
         return;
       }
 
@@ -656,7 +549,6 @@
       const minutes = Math.floor((remaining % (1000 * 60 * 60)) / (1000 * 60));
       const seconds = Math.floor((remaining % (1000 * 60)) / 1000);
 
-      // Always update the clock digits so seconds keep ticking
       daysEl.textContent    = String(days).padStart(2, '0');
       hoursEl.textContent   = String(hours).padStart(2, '0');
       minutesEl.textContent = String(minutes).padStart(2, '0');
@@ -664,10 +556,9 @@
 
       lastDays = days;
 
-      // During a click animation, skip visual updates so the splash/shake isn't overwritten
       if (isClicking) return;
 
-      // Progress (mostly linear, slight late acceleration)
+      // Progress
       let progress = 1 - (remaining / totalMs);
       progress = Math.max(0, Math.min(1, progress));
       currentProgress = progress;
@@ -675,17 +566,11 @@
       let visual = progress;
       if (days <= 14) {
         const late = 1 - (days / 14);
-        visual = Math.min(1, progress + late * 0.18);
+        visual = Math.min(1, progress + late * 0.15);
       }
-      visual = Math.pow(visual, 0.72);
+      visual = Math.pow(visual, 0.75);
 
-      // Magma level
-      const minH = 32;
-      const maxH = 210;
-      const height = Math.round(minH + visual * (maxH - minH));
-      setMagmaLevel(height, 360 - height);
-
-      // Needle
+      setClimber(visual);
       setNeedle(visual);
 
       // Status
@@ -699,82 +584,169 @@
         }, 280);
       }
 
-      // Ambient tremor strength increases as pressure builds
-      main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy', 'tremor-extreme');
-      if (days <= 2) {
-        main.classList.add('tremor-heavy');
-        needle.classList.add('shaking');
-      } else if (days <= 5) {
-        main.classList.add('tremor-medium');
-        needle.classList.add('shaking');
-      } else if (days <= 10) {
-        main.classList.add('tremor-light');
-        needle.classList.remove('shaking');
-      } else {
-        needle.classList.remove('shaking');
-      }
-
-      // Glow intensifies with pressure
-      const glowStrength = 55 + visual * 55;
-      document.querySelector('.volcano-svg').style.filter =
-        `drop-shadow(0 0 ${glowStrength}px rgba(255, 95, 35, ${0.45 + visual * 0.4}))`;
+      // Glow intensifies a little
+      const glowStrength = 30 + visual * 35;
+      document.querySelector('.mountain-svg').style.filter =
+        `drop-shadow(0 0 ${glowStrength}px rgba(125, 211, 252, ${0.3 + visual * 0.35}))`;
     }
 
-    // Click / tap = temporary strong tremor + lava splash + warning
-    volcano.addEventListener('click', () => {
+    // Click / tap = fun bounce + surprise message
+    mountain.addEventListener('click', () => {
       if (isClicking) return;
       isClicking = true;
 
       const daysLeft = lastDays;
-      const shakeDuration = daysLeft <= 5 ? 3000 : 2000;
+      const bounceDuration = daysLeft <= 5 ? 1800 : 1200;
 
-      // Extreme temporary shake
-      main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy', 'tremor-extreme');
-      main.classList.add('tremor-extreme');
-      needle.classList.add('shaking');
+      // Bounce the container
+      main.classList.remove('bounce-light', 'bounce-medium', 'bounce-big');
+      if (daysLeft <= 3) {
+        main.classList.add('bounce-big');
+      } else if (daysLeft <= 8) {
+        main.classList.add('bounce-medium');
+      } else {
+        main.classList.add('bounce-light');
+      }
 
-      // Redline the gauge almost to the max
-      setNeedle(0.97);
+      needle.classList.add('wiggle');
 
-      // Warning message
-      warningEl.classList.add('show');
+      // Fun message
+      const funMessages = [
+        "WHOA! LOOK AT THAT!",
+        "SNOWFLAKES!",
+        "ALMOST AT THE TOP!",
+        "KEEP CLIMBING!",
+        "ADVENTURE AWAITS!",
+        "YOU GOT THIS!"
+      ];
+      funLine.textContent = funMessages[Math.floor(Math.random() * funMessages.length)];
+      funLine.classList.add('show');
 
-      // Strong glow burst
-      const svg = document.querySelector('.volcano-svg');
-      svg.style.filter = 'drop-shadow(0 0 120px rgba(255, 80, 20, 1))';
+      // Stronger glow burst
+      const svg = document.querySelector('.mountain-svg');
+      svg.style.filter = 'drop-shadow(0 0 70px rgba(125, 211, 252, 0.9))';
 
-      // Lava splash — surge magma up high then settle
-      const currentH = parseFloat(magma.getAttribute('height')) || 80;
-      const splashH = Math.min(240, currentH + 90);
-      setMagmaLevel(splashH, 360 - splashH);
-
-      // Brief overflow flash
-      overflowLava.setAttribute('opacity', '0.9');
+      // Brief climber hop
+      const currentTransform = climber.getAttribute('transform');
+      const match = currentTransform.match(/translate\(200,\s*([\d.]+)\)/);
+      if (match) {
+        const y = parseFloat(match[1]);
+        climber.setAttribute('transform', `translate(200, ${y - 12})`);
+        setTimeout(() => {
+          climber.setAttribute('transform', `translate(200, ${y})`);
+        }, 300);
+      }
 
       setTimeout(() => {
-        // Settle back
-        overflowLava.setAttribute('opacity', '0');
-        warningEl.classList.remove('show');
+        funLine.classList.remove('show');
         svg.style.filter = '';
-        main.classList.remove('tremor-light', 'tremor-medium', 'tremor-heavy', 'tremor-extreme');
-        needle.classList.remove('shaking');
+        main.classList.remove('bounce-light', 'bounce-medium', 'bounce-big');
+        needle.classList.remove('wiggle');
         isClicking = false;
-        update(); // restore correct ambient state + magma level
-      }, shakeDuration);
+        update();
+      }, bounceDuration);
     });
 
-    // Particles — denser
+    // Snow particles
     function createParticles() {
       const container = document.getElementById('particles');
-      for (let i = 0; i < 28; i++) {
+      for (let i = 0; i < 35; i++) {
         const p = document.createElement('div');
         p.className = 'particle';
         p.style.left = Math.random() * 100 + '%';
-        p.style.animationDuration = (6 + Math.random() * 14) + 's';
+        p.style.animationDuration = (7 + Math.random() * 12) + 's';
         p.style.animationDelay = (Math.random() * 10) + 's';
-        p.style.width = p.style.height = (1.4 + Math.random() * 3.2) + 'px';
+        const size = 2 + Math.random() * 3.5;
+        p.style.width = p.style.height = size + 'px';
         container.appendChild(p);
       }
+    }
+
+    // ===== Fireworks =====
+    function startFireworks() {
+      fireworksRunning = true;
+      fireworksCanvas.style.display = 'block';
+      const canvas = fireworksCanvas;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#38bdf8', '#fbbf24', '#f87171', '#a78bfa', '#34d399', '#f472b6', '#ffffff'];
+
+      function createFirework(x, y) {
+        const count = 40 + Math.floor(Math.random() * 30);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+          const speed = 2 + Math.random() * 5;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 1,
+            decay: 0.012 + Math.random() * 0.015,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 2 + Math.random() * 2.5
+          });
+        }
+      }
+
+      // Launch a few right away
+      for (let i = 0; i < 4; i++) {
+        setTimeout(() => {
+          createFirework(
+            canvas.width * (0.2 + Math.random() * 0.6),
+            canvas.height * (0.25 + Math.random() * 0.35)
+          );
+        }, i * 350);
+      }
+
+      // Keep launching every few seconds
+      const launchInterval = setInterval(() => {
+        if (!fireworksRunning) {
+          clearInterval(launchInterval);
+          return;
+        }
+        createFirework(
+          canvas.width * (0.15 + Math.random() * 0.7),
+          canvas.height * (0.2 + Math.random() * 0.4)
+        );
+      }, 900);
+
+      function animate() {
+        if (!fireworksRunning) return;
+        ctx.fillStyle = 'rgba(11, 26, 43, 0.18)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04; // gravity
+          p.life -= p.decay;
+
+          if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = p.life;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      // Resize handler
+      window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
     }
 
     createParticles();
