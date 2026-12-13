@@ -271,7 +271,7 @@
 
   <div class="container" id="main">
     <h1 id="mainTitle">COUNTDOWN TO THE MOUNTAINS</h1>
-    <div class="status-line" id="status">STATUS: Trail is clear. Ready for adventure!</div>
+    <div class="status-line" id="status">STATUS: Almost home</div>
     <div class="fun-line" id="funLine">WHOA! LOOK AT THAT!</div>
 
     <div class="mountain-wrap" id="mountain">
@@ -470,30 +470,19 @@
     const minutesEl = document.getElementById('minutes');
     const secondsEl = document.getElementById('seconds');
 
-    // Kid-friendly mountain adventure statuses
+    // Simple kid-friendly statuses
     function getStatus(daysLeft, hoursLeft) {
       const totalHours = daysLeft * 24 + hoursLeft;
 
-      if (totalHours <= 0)   return { text: "STATUS: You made it to the top! Welcome home!", cls: "almost" };
-      if (totalHours <= 36)  return { text: "STATUS: Almost there! The peak is in sight!", cls: "almost" };
-      if (daysLeft <= 2)     return { text: "STATUS: Final stretch! Super close now!", cls: "almost" };
-      if (daysLeft <= 3)     return { text: "STATUS: So close! Pack your snacks!", cls: "exciting" };
-      if (daysLeft <= 4)     return { text: "STATUS: Climbing fast! The view is getting better!", cls: "exciting" };
-      if (daysLeft <= 5)     return { text: "STATUS: High up! Keep going, explorers!", cls: "exciting" };
-      if (daysLeft <= 6)     return { text: "STATUS: Trail is getting exciting!", cls: "exciting" };
-      if (daysLeft <= 7)     return { text: "STATUS: Halfway to the summit vibes!", cls: "exciting" };
-      if (daysLeft <= 8)     return { text: "STATUS: Adventure mode: ON!", cls: "exciting" };
-      if (daysLeft <= 9)     return { text: "STATUS: Mountains are calling!", cls: "" };
-      if (daysLeft <= 10)    return { text: "STATUS: Steady climb. Looking good!", cls: "" };
-      if (daysLeft <= 11)    return { text: "STATUS: Trail markers are clear.", cls: "" };
-      if (daysLeft <= 12)    return { text: "STATUS: Beautiful views ahead!", cls: "" };
-      if (daysLeft <= 13)    return { text: "STATUS: Packing the map and snacks.", cls: "" };
-      if (daysLeft <= 14)    return { text: "STATUS: Getting ready for the journey!", cls: "" };
-      if (daysLeft <= 16)    return { text: "STATUS: Path is clear and ready.", cls: "" };
-      if (daysLeft <= 18)    return { text: "STATUS: Checking the trail map.", cls: "" };
-      if (daysLeft <= 20)    return { text: "STATUS: Adventure is loading...", cls: "" };
-      if (daysLeft <= 22)    return { text: "STATUS: Early trail preparations.", cls: "" };
-      return                       { text: "STATUS: Trail is clear. Ready for adventure!", cls: "" };
+      if (totalHours <= 0) {
+        return { text: "", cls: "" }; // no status when home
+      }
+      if (totalHours <= 36) {
+        return { text: "STATUS: On the Way", cls: "almost" };
+      }
+      // Daily: Almost home + number of days
+      const dayWord = daysLeft === 1 ? "day" : "days";
+      return { text: `STATUS: Almost home — ${daysLeft} ${dayWord}`, cls: daysLeft <= 5 ? "exciting" : "" };
     }
 
     function setNeedle(progress) {
@@ -525,8 +514,8 @@
         hoursEl.textContent = "00";
         minutesEl.textContent = "00";
         secondsEl.textContent = "00";
-        statusEl.textContent = "STATUS: You made it to the top! Welcome home!";
-        statusEl.className = "status-line almost";
+        statusEl.textContent = "";           // no status when home
+        statusEl.className = "status-line";
         document.getElementById('mainTitle').textContent = "YOU'RE HOME!";
         finalMsg.style.display = "block";
         document.getElementById('countdown').style.display = "none";
